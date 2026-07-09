@@ -1,0 +1,114 @@
+{
+  "name": "pix-squeeze",
+  "displayName": "PixSqueeze",
+  "description": "Compress PNG/JPEG/WebP images locally from the Explorer context menu. Free, offline, no API key.",
+  "version": "0.1.6",
+  "publisher": "PixSqueeze",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "image",
+    "compress",
+    "png",
+    "jpeg",
+    "webp",
+    "tinypng",
+    "optimize",
+    "offline"
+  ],
+  "activationEvents": [
+    "onCommand:pixSqueeze.compressFile",
+    "onCommand:pixSqueeze.compressFolder"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pixSqueeze.compressFile",
+        "title": "Compress Image",
+        "category": "PixSqueeze"
+      },
+      {
+        "command": "pixSqueeze.compressFolder",
+        "title": "Compress Images in Folder",
+        "category": "PixSqueeze"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "pixSqueeze.compressFile",
+          "when": "resourceExtname =~ /\\.(png|jpe?g|webp)$/i",
+          "group": "navigation@99"
+        },
+        {
+          "command": "pixSqueeze.compressFolder",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@99"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "PixSqueeze",
+      "properties": {
+        "pixSqueeze.quality": {
+          "type": "number",
+          "default": 80,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Lossy quality for JPEG / WebP / PNG. Higher = better quality, larger file. Default 80 balances size and clarity."
+        },
+        "pixSqueeze.pngEffort": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 10,
+          "description": "PNG compression effort (1=fast, 10=best/slow)."
+        },
+        "pixSqueeze.pngDither": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "PNG palette dither (0–1). 0 = auto (icons: no dither; large images: full dither). Set >0 to force dither for all PNGs."
+        },
+        "pixSqueeze.overwrite": {
+          "type": "boolean",
+          "default": true,
+          "description": "Overwrite original files. If false, write alongside as *.min.ext"
+        },
+        "pixSqueeze.skipIfLarger": {
+          "type": "boolean",
+          "default": true,
+          "description": "Keep the original when compressed output is larger."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  },
+  "optionalDependencies": {
+    "@img/sharp-darwin-arm64": "0.33.5",
+    "@img/sharp-darwin-x64": "0.33.5",
+    "@img/sharp-libvips-darwin-arm64": "1.0.4",
+    "@img/sharp-libvips-darwin-x64": "1.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.32.0",
+    "typescript": "^5.5.0"
+  }
+}
