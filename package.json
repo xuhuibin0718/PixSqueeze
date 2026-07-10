@@ -2,8 +2,12 @@
   "name": "pix-squeeze",
   "displayName": "PixSqueeze",
   "description": "Compress PNG/JPEG/WebP images locally from the Explorer context menu. Free, offline, no API key.",
-  "version": "0.1.6",
+  "version": "0.1.8",
   "publisher": "PixSqueeze",
+  "author": {
+    "name": "xuhuibin"
+  },
+  "license": "MIT",
   "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.85.0"
