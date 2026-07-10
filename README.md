@@ -1,8 +1,12 @@
 # PixSqueeze
 
+[English](./README.en.md) | **中文**
+
 本地图片压缩 VS Code / Cursor 扩展。在资源管理器中右键压缩 PNG / JPEG / WebP，**无需 API Key，无月配额**。
 
 压缩基于 [sharp](https://sharp.pixelplumbing.com/)（libvips），效果接近 TinyPNG，但完全离线。
+
+**仓库：** [https://github.com/xuhuibin0718/PixSqueeze](https://github.com/xuhuibin0718/PixSqueeze)
 
 ## 功能
 
@@ -12,10 +16,16 @@
 - 默认覆盖原图；可改为输出 `*.min.ext`
 - 压缩后更大则自动跳过（可关）
 
+## 安装
+
+- [Open VSX](https://open-vsx.org/) 搜索 **PixSqueeze**
+- 或下载 Release / 自行打包后：**Extensions → … → Install from VSIX…**
+
 ## 开发调试
 
 ```bash
-cd vscode-image-compress
+git clone https://github.com/xuhuibin0718/PixSqueeze.git
+cd PixSqueeze
 npm install
 npm run compile
 ```
@@ -38,7 +48,7 @@ npm run compile
 npm run package
 ```
 
-生成 `.vsix` 后，在 Cursor 中：
+生成 `.vsix` 后，在 Cursor / VS Code 中：
 
 **Extensions → … → Install from VSIX…**
 
@@ -47,3 +57,15 @@ npm run package
 - 本地处理，图片不会上传
 - 有损压缩，肉眼通常几乎无感
 - 效果与 TinyPNG 不完全相同（算法不同），但体积下降幅度通常接近
+
+## 赞赏支持
+
+如果 PixSqueeze 对你有帮助，欢迎请作者喝杯咖啡 ☕
+
+| 微信 | 支付宝 |
+|:----:|:------:|
+| <img src="https://raw.githubusercontent.com/xuhuibin0718/PixSqueeze/main/images/wx.jpg" width="200" alt="微信赞赏码" /> | <img src="https://raw.githubusercontent.com/xuhuibin0718/PixSqueeze/main/images/zfb.jpg" width="200" alt="支付宝收款码" /> |
+
+## License
+
+[MIT](./LICENSE)

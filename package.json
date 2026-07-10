@@ -8,6 +8,14 @@
     "name": "xuhuibin"
   },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xuhuibin0718/PixSqueeze.git"
+  },
+  "homepage": "https://github.com/xuhuibin0718/PixSqueeze",
+  "bugs": {
+    "url": "https://github.com/xuhuibin0718/PixSqueeze/issues"
+  },
   "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.85.0"
